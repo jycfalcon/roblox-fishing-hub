@@ -581,7 +581,7 @@ local function readTicket()
         if obj then
             for _, o in ipairs(obj:GetChildren()) do
                 if o:IsA("StringValue") then
-                    local text, target, typ = tostring(o.Value):match("^(.*),([%d%.]+),([^,]*)$")
+                    local text, target, typ = tostring(o.Value):match("^(.-),([%d%.]+),([^,]*)")  -- extra trailing fields (e.g. ",1500000") are allowed
                     local pv = folder:FindFirstChild(o.Name)
                     st.items[#st.items + 1] = { idx = tonumber(o.Name) or 0, text = text or tostring(o.Value), target = tonumber(target) or math.huge,
                                                type = typ or "?", prog = (pv and pv:IsA("ValueBase") and tonumber(pv.Value)) or 0 }
